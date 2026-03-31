@@ -1,0 +1,60 @@
+# SIEM Central Ruleset
+# Correlates Decoded Schemas to Threat Actions dynamically
+
+- rule:
+    id: 1001
+    name: Brute Force Attack
+    level: 10
+    decoded_as: linux-sshd-failed
+    condition:
+      field: status
+      value: failed
+    frequency: 5
+    timeframe: 60
+
+- rule:
+    id: 1002
+    name: Dictionary Attack
+    level: 12
+    decoded_as: linux-sshd-failed
+    condition:
+      field: status
+      value: failed
+    distinct_users: 5
+    timeframe: 60
+    description: "Attacker repeatedly targeting multiple unique accounts rapidly."
+
+- rule:
+    id: 1003
+    name: Slow Brute Force Attempt
+    level: 8
+    decoded_as: linux-sshd-failed
+    condition:
+      field: status
+      value: failed
+    frequency: 15
+    timeframe: 3600
+
+- rule:
+    id: 1004
+    name: Account Compromise Detected
+    level: 14
+    decoded_as: linux-sshd-success
+    condition:
+      field: status
+      value: success
+    requires_failures: 5
+    timeframe: 60
+    description: "An attacker gained successful entry immediately following heavy password violations."
+
+- rule:
+    id: 1005
+    name: File Integrity Baseline Violation
+    level: 14
+    decoded_as: ossec-syscheck
+    condition:
+      field: status
+      value: modified
+    frequency: 1
+    timeframe: 0
+    description: "Critical FIM warning: Baseline Hash deviation detected. An attacker or script recently altered sensitive configuration layers!"

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block header %}System Settings{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Configs -->
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Detection Threshold Definitions</h6>
+            </div>
+            <div class="card-body">
+                <form id="settingsForm">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold">Brute Force: Allowed Fails</label>
+                            <input type="number" class="form-control" id="failed_login_threshold" required>
+                            <small class="form-text text-muted">Number of failures before High severity alert.</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold">Brute Force: Time Window (seconds)</label>
+                            <input type="number" class="form-control" id="time_window_seconds" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold">Dictionary Attack: Unique Usernames</label>
+                            <input type="number" class="form-control" id="dictionary_attack_threshold" required>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    <h6 class="font-weight-bold text-gray-800 mb-3">Slow Rate Monitoring</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold">Slow Brute: Allowed Fails</label>
+                            <input type="number" class="form-control" id="slow_brute_threshold" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label font-weight-bold">Slow Brute: Time Window (seconds)</label>
+                            <input type="number" class="form-control" id="slow_brute_time_window" required>
+                            <small class="form-text text-muted">e.g. 3600 for 1 Hour monitoring window.</small>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="saveSettsBtn">Save Configuration</button>
+                    <span id="settingsFeedback" class="ms-3 text-success" style="display:none;">Saved!</span>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Destructive Settings -->
+    <div class="col-lg-4">
+        <div class="card border-left-danger mb-4">
+            <div class="card-header py-3 bg-danger text-white">
+                <h6 class="m-0 font-weight-bold">System Operations</h6>
+            </div>
+            <div class="card-body">
+                <p>Use these actions carefully. These actions permanently process records.</p>
+                
+                <button class="btn btn-outline-danger w-100" id="resetDbBtn">
+                    <i class="fas fa-trash-alt"></i> Purge & Reset Database
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function loadSettings() {
+        fetch('/api/settings')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('failed_login_threshold').value = data.failed_login_threshold;
+                document.getElementById('time_window_seconds').value = data.time_window_seconds;
+                document.getElementById('dictionary_attack_threshold').value = data.dictionary_attack_threshold;
+                document.getElementById('slow_brute_threshold').value = data.slow_brute_threshold;
+                document.getElementById('slow_brute_time_window').value = data.slow_brute_time_window;
+            });
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const payload = {
+            failed_login_threshold: parseInt(document.getElementById('failed_login_threshold').value),
+            time_window_seconds: parseInt(document.getElementById('time_window_seconds').value),
+            dictionary_attack_threshold: parseInt(document.getElementById('dictionary_attack_threshold').value),
+            slow_brute_threshold: parseInt(document.getElementById('slow_brute_threshold').value),
+            slow_brute_time_window: parseInt(document.getElementById('slow_brute_time_window').value)
+        };
+        
+        fetch('/api/settings', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            const feed = document.getElementById('settingsFeedback');
+            feed.style.display = 'inline';
+            setTimeout(() => { feed.style.display = 'none'; }, 2000);
+        });
+    });
+
+    document.getElementById('resetDbBtn').addEventListener('click', function() {
+        if(confirm("Are you sure you want to delete all logs, alerts, and blacklist entries? This cannot be undone.")) {
+            // Send POST to purge db
+            fetch('/api/reset_db', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                });
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', loadSettings);
+</script>
+{% endblock %}

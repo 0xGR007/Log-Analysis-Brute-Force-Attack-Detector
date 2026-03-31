@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="h3 "><i class="fas fa-folder-open text-primary me-2"></i>Incident Management</h2>
+        <p class="text-muted">SOC active threat campaigns clustered by source and campaign timing natively.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Active Incidents</h5>
+                <div>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="fetchIncidents()"><i class="fas fa-sync-alt"></i></button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Incident ID</th>
+                                <th>Title</th>
+                                <th>Severity</th>
+                                <th>Source IP</th>
+                                <th>Alerts</th>
+                                <th>Status</th>
+                                <th>Last Seen</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incidentsTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center py-4 text-muted">
+                                    <div class="spinner-border spinner-border-sm me-2" role="status"></div> Loading incidents...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function fetchIncidents() {
+    fetch('/api/incidents')
+        .then(response => response.json())
+        .then(data => {
+            const tableBody = document.getElementById('incidentsTableBody');
+            tableBody.innerHTML = '';
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No active incidents found.</td></tr>';
+                return;
+            }
+            
+            data.forEach(inc => {
+                let sevBadge = inc.severity === 'Critical' ? 'bg-dark' : (inc.severity === 'High' ? 'bg-danger' : 'bg-warning text-dark');
+                let statusBadge = inc.status === 'new' ? 'bg-primary' : (inc.status === 'investigating' ? 'bg-info text-dark' : 'bg-success');
+                
+                const statOption = `
+                    <select class="form-select form-select-sm status-dropdown" data-id="${inc.id}" style="width:120px; display:inline-block;" disabled>
+                        <option value="new" ${inc.status==='new' ? 'selected':''}>New</option>
+                        <option value="investigating" ${inc.status==='investigating' ? 'selected':''}>Investigating</option>
+                        <option value="resolved" ${inc.status==='resolved' ? 'selected':''}>Resolved</option>
+                    </select>
+                `;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>#INC-${inc.id.toString().padStart(4, '0')}</strong></td>
+                    <td>${inc.title}</td>
+                    <td><span class="badge ${sevBadge}">${inc.severity}</span></td>
+                    <td><code>${inc.source_ip}</code></td>
+                    <td><span class="badge bg-secondary rounded-pill">${inc.alert_count}</span></td>
+                    <td><span class="badge ${statusBadge}">${inc.status.toUpperCase()}</span></td>
+                    <td class="small">${inc.last_seen}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" onclick="window.location.href='/incidents/' + ${inc.id}"><i class="fas fa-search"></i> Details</button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching incidents:', error);
+            document.getElementById('incidentsTableBody').innerHTML = '<tr><td colspan="8" class="text-center py-4 text-danger">Error loading data.</td></tr>';
+        });
+}
+
+// Load automatically
+document.addEventListener('DOMContentLoaded', fetchIncidents);
+
+// Assuming socket.js is pushing raw Incident payloads (Future Dev)
+if(typeof socket !== 'undefined') {
+    socket.on('incident_updated', function() {
+        fetchIncidents();
+    });
+}
+setInterval(fetchIncidents, 15000); // Polling fallback for Incidents
+</script>
+{% endblock %}

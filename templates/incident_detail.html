@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block header %}
+<div class="d-flex justify-content-between align-items-center w-100">
+    <div>
+        <i class="fas fa-folder-open text-primary me-2"></i>Incident Details: <code>#INC-{{ "%04d" | format(incident.id) }}</code>
+    </div>
+    <a href="/incidents" class="btn btn-sm btn-outline-secondary shadow-sm"><i class="fas fa-arrow-left me-1"></i> Back to Incidents</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <!-- Main Incident Info & Notes -->
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 h-100 border-left-primary" style="border-left: 4px solid #4e73df;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h4 class="mb-0 text-dark fw-bold">{{ incident.title }}</h4>
+                    <div>
+                        <span class="badge bg-primary fs-6 me-1 border border-primary text-uppercase shadow-sm">{{ incident.status }}</span>
+                        <span class="badge {% if incident.severity == 'Critical' %}bg-dark{% elif incident.severity == 'High' %}bg-danger{% else %}bg-warning text-dark{% endif %} fs-6 shadow-sm">{{ incident.severity }}</span>
+                    </div>
+                </div>
+                
+                <hr class="text-secondary opacity-25">
+                
+                <h6 class="text-muted fw-bold mb-3"><i class="fas fa-edit me-1"></i> SOC Analyst Interaction Tracker</h6>
+                <div class="mb-3">
+                    <textarea id="analystNotesText" class="form-control bg-light border-secondary shadow-sm" rows="4" placeholder="Draft ongoing SOC investigations, IoCs (Indicators of Compromise), or mitigation strategies here...">{% if incident.analyst_notes %}{{ incident.analyst_notes }}{% endif %}</textarea>
+                    <small class="text-muted fst-italic mt-1 d-block" id="lastUpdatedNotes">
+                        {% if incident.analyst_notes_updated_at %}Last updated at: {{ incident.analyst_notes_updated_at }}{% endif %}
+                    </small>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span id="notesStatus" class="small text-success fw-bold d-none"><i class="fas fa-check-circle me-1"></i> Intelligence nodes updated securely.</span>
+                    <button class="btn btn-sm btn-primary shadow-sm px-3" onclick="saveIncidentNotes('{{ incident.id }}')">
+                        <i class="fas fa-save me-1"></i> Update Tracker
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Meta Summary Card -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h6 class="m-0 font-weight-bold opacity-75"><i class="fas fa-info-circle me-2"></i>Incident Metadata</h6>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                        <span class="text-muted small text-uppercase fw-bold">Attacker Source</span>
+                        <a href="/attacker/{{ incident.source_ip }}" class="text-decoration-none border-bottom border-danger"><code>{{ incident.source_ip }}</code></a>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                        <span class="text-muted small text-uppercase fw-bold">Correlated Alerts</span>
+                        <span class="badge bg-danger rounded-pill px-3">{{ incident.alert_count }}</span>
+                    </li>
+                    <li class="list-group-item d-flex flex-column py-2">
+                        <span class="text-muted small mb-1 text-uppercase fw-bold">First Seen Vector</span>
+                        <span class="fw-medium small">{{ incident.first_seen }}</span>
+                    </li>
+                    <li class="list-group-item d-flex flex-column py-2">
+                        <span class="text-muted small mb-1 text-uppercase fw-bold">Last Escalation</span>
+                        <span class="fw-medium small text-danger">{{ incident.last_seen }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Underlying Alerts Stream -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white py-3">
+                <h6 class="m-0 font-weight-bold opacity-75"><i class="fas fa-stream text-danger me-2"></i>Correlated Alerts Payload</h6>
+            </div>
+            <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+                <ul class="list-group list-group-flush">
+                    {% for alert in alerts %}
+                    <li class="list-group-item py-3">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1 text-dark fw-bold">{{ alert.alert_type }}</h6>
+                            <small class="text-muted">{{ alert.timestamp }}</small>
+                        </div>
+                        <p class="mb-1 small text-danger"><i class="fas fa-shield-virus me-1"></i> {{ alert.description }}</p>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item text-muted text-center py-5">
+                        <i class="fas fa-check-circle fa-2x text-success opacity-50 mb-2"></i><br>
+                        No underlying raw alerts specifically mapped to this correlation criteria.
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Response Audit Trail -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white py-3">
+                <h6 class="m-0 font-weight-bold opacity-75"><i class="fas fa-clipboard-list text-success me-2"></i>Response Execution Audit</h6>
+            </div>
+            <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+                <ul class="list-group list-group-flush">
+                    {% for log in audit_logs %}
+                    <li class="list-group-item py-3">
+                        <div class="d-flex w-100 justify-content-between">
+                            <span class="badge {% if 'UNBLOCK' in log.action %}bg-success{% else %}bg-dark{% endif %} text-uppercase">{{ log.action }}</span>
+                            <small class="text-muted">{{ log.timestamp }}</small>
+                        </div>
+                        <p class="mb-0 mt-2 small text-muted"><i class="fas fa-info-circle me-1 opacity-50"></i> {{ log.reason }}</p>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item text-muted text-center py-5">
+                        <i class="fas fa-shield-alt fa-2x text-secondary opacity-25 mb-2"></i><br>
+                        No active firewall response logic executed against this threat yet.
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function saveIncidentNotes(incidentId) {
+    let notesText = document.getElementById('analystNotesText').value.trim();
+    const btn = event.currentTarget;
+    const statusMsg = document.getElementById('notesStatus');
+    
+    // UI Validation checks natively
+    if (notesText === "") {
+        alert("Cannot commit an empty note block to an Incident!");
+        return;
+    }
+    
+    // UI Loading state
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Processing...';
+    btn.disabled = true;
+    
+    fetch(`/api/incidents/${incidentId}/notes`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ notes: notesText })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.status === 'success') {
+            const updatedLabel = document.getElementById('lastUpdatedNotes');
+            updatedLabel.innerText = `Last updated at: ${data.updated_at}`;
+            
+            // Flash success message structurally
+            statusMsg.classList.remove('d-none');
+            setTimeout(() => {
+                statusMsg.classList.add('d-none');
+            }, 3500);
+        } else {
+            alert('A critical error occurred while attempting to secure notes.');
+        }
+    })
+    .catch(err => {
+        console.error('[SIEM Event Horizon] Data serialization error:', err);
+        alert('Network mapping loop failed while transferring objects natively.');
+    })
+    .finally(() => {
+        // Return active UI state
+        btn.innerHTML = '<i class="fas fa-save me-1"></i> Update Tracker';
+        btn.disabled = false;
+    });
+}
+</script>
+{% endblock %}

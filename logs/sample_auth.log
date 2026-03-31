@@ -1,0 +1,153 @@
+Mar 31 10:15:01 server1 sshd[1234]: Accepted publickey for admin from 192.168.1.50 port 52312 ssh2
+Mar 31 10:16:12 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:15 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:18 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:21 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:24 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:27 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:18:45 server1 sshd[1301]: Accepted password for webuser from 10.0.0.12 port 53100 ssh2
+Mar 31 10:20:00 server1 sshd[1400]: Failed password for invalid user admin from 198.51.100.22 port 35122 ssh2
+Mar 31 10:20:02 server1 sshd[1400]: Failed password for invalid user user1 from 198.51.100.22 port 35133 ssh2
+Mar 31 10:20:04 server1 sshd[1400]: Failed password for invalid user test from 198.51.100.22 port 35144 ssh2
+Mar 31 10:20:06 server1 sshd[1400]: Failed password for invalid user guest from 198.51.100.22 port 35155 ssh2
+Mar 31 10:20:08 server1 sshd[1400]: Failed password for invalid user oracle from 198.51.100.22 port 35166 ssh2
+Mar 31 10:20:10 server1 sshd[1400]: Failed password for invalid user postgres from 198.51.100.22 port 35177 ssh2
+Mar 31 10:25:33 server1 sshd[1500]: Accepted password for root from 192.168.1.10 port 44222 ssh2
+Mar 31 12:00:01 server sshd[1111]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:02 server sshd[1112]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:03 server sshd[1113]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:04 server sshd[1114]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:05 server sshd[1115]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 16:00:01 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:02 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:03 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:04 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:05 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 10:15:01 server1 sshd[1234]: Accepted publickey for admin from 192.168.1.50 port 52312 ssh2
+Mar 31 10:16:12 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:15 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:18 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:21 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:24 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:27 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:18:45 server1 sshd[1301]: Accepted password for webuser from 10.0.0.12 port 53100 ssh2
+Mar 31 10:20:00 server1 sshd[1400]: Failed password for invalid user admin from 198.51.100.22 port 35122 ssh2
+Mar 31 10:20:02 server1 sshd[1400]: Failed password for invalid user user1 from 198.51.100.22 port 35133 ssh2
+Mar 31 10:20:04 server1 sshd[1400]: Failed password for invalid user test from 198.51.100.22 port 35144 ssh2
+Mar 31 10:20:06 server1 sshd[1400]: Failed password for invalid user guest from 198.51.100.22 port 35155 ssh2
+Mar 31 10:20:08 server1 sshd[1400]: Failed password for invalid user oracle from 198.51.100.22 port 35166 ssh2
+Mar 31 10:20:10 server1 sshd[1400]: Failed password for invalid user postgres from 198.51.100.22 port 35177 ssh2
+Mar 31 10:25:33 server1 sshd[1500]: Accepted password for root from 192.168.1.10 port 44222 ssh2
+Mar 31 12:00:01 server sshd[1111]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:02 server sshd[1112]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:03 server sshd[1113]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:04 server sshd[1114]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:05 server sshd[1115]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 16:00:01 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:02 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:03 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:04 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:05 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 10:15:01 server1 sshd[1234]: Accepted publickey for admin from 192.168.1.50 port 52312 ssh2
+Mar 31 10:16:12 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:15 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:18 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:21 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:24 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:27 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:18:45 server1 sshd[1301]: Accepted password for webuser from 10.0.0.12 port 53100 ssh2
+Mar 31 10:20:00 server1 sshd[1400]: Failed password for invalid user admin from 198.51.100.22 port 35122 ssh2
+Mar 31 10:20:02 server1 sshd[1400]: Failed password for invalid user user1 from 198.51.100.22 port 35133 ssh2
+Mar 31 10:20:04 server1 sshd[1400]: Failed password for invalid user test from 198.51.100.22 port 35144 ssh2
+Mar 31 10:20:06 server1 sshd[1400]: Failed password for invalid user guest from 198.51.100.22 port 35155 ssh2
+Mar 31 10:20:08 server1 sshd[1400]: Failed password for invalid user oracle from 198.51.100.22 port 35166 ssh2
+Mar 31 10:20:10 server1 sshd[1400]: Failed password for invalid user postgres from 198.51.100.22 port 35177 ssh2
+Mar 31 10:25:33 server1 sshd[1500]: Accepted password for root from 192.168.1.10 port 44222 ssh2
+Mar 31 12:00:01 server sshd[1111]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:02 server sshd[1112]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:03 server sshd[1113]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:04 server sshd[1114]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:05 server sshd[1115]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 16:00:01 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:02 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:03 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:04 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:05 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 10:15:01 server1 sshd[1234]: Accepted publickey for admin from 192.168.1.50 port 52312 ssh2
+Mar 31 10:16:12 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:15 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:18 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:21 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:24 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:16:27 server1 sshd[1235]: Failed password for root from 203.0.113.45 port 42512 ssh2
+Mar 31 10:18:45 server1 sshd[1301]: Accepted password for webuser from 10.0.0.12 port 53100 ssh2
+Mar 31 10:20:00 server1 sshd[1400]: Failed password for invalid user admin from 198.51.100.22 port 35122 ssh2
+Mar 31 10:20:02 server1 sshd[1400]: Failed password for invalid user user1 from 198.51.100.22 port 35133 ssh2
+Mar 31 10:20:04 server1 sshd[1400]: Failed password for invalid user test from 198.51.100.22 port 35144 ssh2
+Mar 31 10:20:06 server1 sshd[1400]: Failed password for invalid user guest from 198.51.100.22 port 35155 ssh2
+Mar 31 10:20:08 server1 sshd[1400]: Failed password for invalid user oracle from 198.51.100.22 port 35166 ssh2
+Mar 31 10:20:10 server1 sshd[1400]: Failed password for invalid user postgres from 198.51.100.22 port 35177 ssh2
+Mar 31 10:25:33 server1 sshd[1500]: Accepted password for root from 192.168.1.10 port 44222 ssh2
+Mar 31 12:00:01 server sshd[1111]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:02 server sshd[1112]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:03 server sshd[1113]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:04 server sshd[1114]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 12:00:05 server sshd[1115]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 16:00:01 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:02 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:03 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:04 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+Mar 31 16:00:05 server sshd[1501]: Failed password for root from 1.1.1.1 port 22
+# =========================
+# NORMAL SUCCESS LOGINS
+# =========================
+Mar 31 10:00:01 server sshd[1001]: Accepted password for user1 from 192.168.1.10 port 22 ssh2
+Mar 31 10:00:05 server sshd[1002]: Accepted password for admin from 192.168.1.11 port 22 ssh2
+
+# =========================
+# LOW SEVERITY (few failures)
+# =========================
+Mar 31 10:01:01 server sshd[1003]: Failed password for root from 10.0.0.1 port 22 ssh2
+Mar 31 10:01:10 server sshd[1004]: Failed password for root from 10.0.0.1 port 22 ssh2
+
+# =========================
+# MEDIUM SEVERITY (more failures)
+# =========================
+Mar 31 10:02:01 server sshd[1005]: Failed password for admin from 10.0.0.2 port 22 ssh2
+Mar 31 10:02:05 server sshd[1006]: Failed password for admin from 10.0.0.2 port 22 ssh2
+Mar 31 10:02:10 server sshd[1007]: Failed password for admin from 10.0.0.2 port 22 ssh2
+
+# =========================
+# HIGH SEVERITY (brute force)
+# =========================
+Mar 31 10:03:01 server sshd[1008]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 10:03:02 server sshd[1009]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 10:03:03 server sshd[1010]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 10:03:04 server sshd[1011]: Failed password for root from 8.8.8.8 port 22 ssh2
+Mar 31 10:03:05 server sshd[1012]: Failed password for root from 8.8.8.8 port 22 ssh2
+
+# =========================
+# CRITICAL (success after brute force)
+# =========================
+Mar 31 10:03:06 server sshd[1013]: Accepted password for root from 8.8.8.8 port 22 ssh2
+
+# =========================
+# USERNAME SPRAY ATTACK
+# =========================
+Mar 31 10:04:01 server sshd[1014]: Failed password for user1 from 5.5.5.5 port 22 ssh2
+Mar 31 10:04:02 server sshd[1015]: Failed password for user2 from 5.5.5.5 port 22 ssh2
+Mar 31 10:04:03 server sshd[1016]: Failed password for user3 from 5.5.5.5 port 22 ssh2
+Mar 31 10:04:04 server sshd[1017]: Failed password for user4 from 5.5.5.5 port 22 ssh2
+
+# =========================
+# SLOW BRUTE FORCE (spread out)
+# =========================
+Mar 31 10:05:01 server sshd[1018]: Failed password for root from 6.6.6.6 port 22 ssh2
+Mar 31 10:06:01 server sshd[1019]: Failed password for root from 6.6.6.6 port 22 ssh2
+Mar 31 10:07:01 server sshd[1020]: Failed password for root from 6.6.6.6 port 22 ssh2
+Mar 31 10:08:01 server sshd[1021]: Failed password for root from 6.6.6.6 port 22 ssh2
+
+# =========================
+# NORMAL SUCCESS AGAIN
+# =========================
+Mar 31 10:09:01 server sshd[1022]: Accepted password for user2 from 192.168.1.20 port 22 ssh2

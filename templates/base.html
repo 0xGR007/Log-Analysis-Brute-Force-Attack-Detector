@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CyberSec Monitor{% endblock %} - Log Analysis System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+        }
+        .sidebar {
+            background-color: #1e293b;
+            min-height: 100vh;
+            color: #fff;
+        }
+        .nav-link {
+            color: #cbd5e1;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 5px 15px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            background-color: #334155;
+            color: #fff;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            padding: 20px;
+            display: block;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            background: #fff;
+        }
+        .content-area {
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar d-none d-md-block">
+                <a href="/" class="navbar-brand text-white text-decoration-none h5">🛡️ CyberSec Monitor</a>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">📊 Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/logs' %}active{% endif %}" href="/logs">📝 Raw Logs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/alerts' %}active{% endif %}" href="/alerts">
+                            🚨 Alerts
+                            <span id="sidebarAlertBadge" class="badge bg-danger ms-1 d-none">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/incidents' %}active{% endif %}" href="/incidents">📂 Incidents</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/blacklist' %}active{% endif %}" href="/blacklist">🚫 Blacklist</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/settings' %}active{% endif %}" href="/settings">⚙️ Settings</a>
+                    </li>
+                    <li class="nav-item mt-4">
+                        <a class="nav-link text-danger fw-bold" href="/logout">🚪 Logout</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-10 content-area">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h3 mb-0 text-gray-800">{% block header %}{% endblock %}</h2>
+                    <div>
+                        <a href="/api/export" class="btn btn-outline-secondary shadow-sm me-2">
+                            <i class="fas fa-download"></i> Export Report (CSV)
+                        </a>
+                        <button class="btn btn-primary shadow-sm" id="runAnalysisBtn">
+                            <i class="fas fa-play"></i> Run Analysis / Process Logs
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="alertPlaceholder"></div>
+                
+                {% block content %}{% endblock %}
+                
+                <!-- Project Footer -->
+                <footer class="mt-5 pt-3 text-center text-muted small border-top" style="border-color: #334155 !important;">
+                    <span class="fw-bold text-light">Real-Time Log Analysis and Brute Force Attack Detection System</span><br>
+                    Final Year Major Project &copy; 2026<br>
+                    Developed by: <strong class="text-primary">[Your Name]</strong> | Department of Computer Science
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS & SocketIO -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/socket.js') }}"></script>
+    <script>
+        document.getElementById('runAnalysisBtn').addEventListener('click', function() {
+            const btn = this;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Processing...';
+            btn.disabled = true;
+            
+            fetch('/api/analyze', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if(data.error) throw new Error(data.error);
+                    const alertHtml = `<div class="alert alert-success alert-dismissible fade show">
+                        ${data.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>`;
+                    document.getElementById('alertPlaceholder').innerHTML = alertHtml;
+                    // Trigger a custom event for pages to reload data if needed
+                    document.dispatchEvent(new Event('AnalysisComplete'));
+                })
+                .catch(err => {
+                    const alertHtml = `<div class="alert alert-danger alert-dismissible fade show">
+                        Error: ${err.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>`;
+                    document.getElementById('alertPlaceholder').innerHTML = alertHtml;
+                })
+                .finally(() => {
+                    btn.innerHTML = 'Run Analysis / Process Logs';
+                    btn.disabled = false;
+                });
+        });
+        
+        // Global Client-Side Table Filter dynamically attaching to any Dashboard Table natively
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableContainer = document.querySelector('.table-responsive');
+            if(tableContainer && !window.location.href.includes('dashboard')) {
+                const searchInput = document.createElement('input');
+                searchInput.type = 'text';
+                searchInput.className = 'form-control mb-3 shadow-sm border-secondary';
+                searchInput.placeholder = '🔍 Fast local data filter (IP, Message, Action)...';
+                tableContainer.parentNode.insertBefore(searchInput, tableContainer);
+                
+                searchInput.addEventListener('input', function(e) {
+                    const term = e.target.value.toLowerCase();
+                    const rows = tableContainer.querySelectorAll('tbody tr');
+                    rows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(term) ? '' : 'none';
+                    });
+                });
+            }
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,36 @@
+# SIEM Decoder Library
+# Normalizes unstructured data into JSON Event schemas.
+
+- decoder:
+    name: linux-sshd-failed
+    program_name: sshd
+    regex: "Failed password for (?:invalid user )?(.*?) from (\\d+\\.\\d+\\.\\d+\\.\\d+)"
+    order: username, source_ip
+    status: failed
+
+- decoder:
+    name: linux-sshd-success
+    program_name: sshd
+    regex: "Accepted (?:password|publickey) for (.*?) from (\\d+\\.\\d+\\.\\d+\\.\\d+)"
+    order: username, source_ip
+    status: success
+
+- decoder:
+    name: web-auth-failed
+    program_name: web
+    regex: "\\[error\\] \\[client (\\d+\\.\\d+\\.\\d+\\.\\d+)\\] user (.*?) authentication failure"
+    order: source_ip, username
+    status: failed
+
+- decoder:
+    name: generic-syslog
+    regex: "(\\d+\\.\\d+\\.\\d+\\.\\d+)"
+    order: source_ip
+    status: unknown
+
+- decoder:
+    name: ossec-syscheck
+    program_name: ossec
+    regex: "File '(.*?)' modified. Hash: (.*)"
+    order: username, raw_log
+    status: modified

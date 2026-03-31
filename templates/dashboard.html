@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block header %}
+Security Dashboard
+<span class="fs-6 text-muted float-end mt-2">Live Since <span id="lastUpdated" class="fw-bold text-light">--:--:--</span></span>
+{% endblock %}
+
+{% block content %}
+<!-- About Project Info Card -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-left-info shadow-sm" style="border-left: 4px solid #17a2b8;">
+            <div class="card-body">
+                <h5 class="card-title text-info fw-bold mb-2">ℹ️ About This Project</h5>
+                <p class="card-text text-muted mb-0">
+                    The <strong>Real-Time Log Analysis and Brute Force Detection System</strong> is a modular Security Operations Center (SOC) dashboard. It actively monitors authentication logs in the background, detects malicious anomalies using stateful sliding-window heuristics (Brute Force, Dictionary, & Slow-Rate Attacks), maps attacker IPs to geographical locations, and visually alerts administrators in live environments securely.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Total Processed Logs -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary h-100 py-2" style="border-left: 4px solid #4e73df;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Logs Processed</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stat-total-logs">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Failed Logins -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-danger h-100 py-2" style="border-left: 4px solid #e74a3b;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Failed Logins</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stat-total-failed">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generated Alerts -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning h-100 py-2" style="border-left: 4px solid #f6c23e;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Active Incidents</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stat-total-alerts">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blocked IPs -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-dark h-100 py-2" style="border-left: 4px solid #5a5c69;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">Blocked IPs</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stat-total-blocked">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Login Status Distribution</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-area" style="height: 300px;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Recent Critical Alerts</h6>
+            </div>
+            <div class="card-body" style="height: 300px; overflow-y: auto;" id="recent-alerts-list">
+                <p class="text-muted text-center mt-5">No recent alerts.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

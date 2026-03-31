@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block header %}Processed Logs{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Parsed Authorization Logs Directory</h6>
+        <input type="text" id="logSearch" class="form-control form-control-sm w-25" placeholder="🔍 Search IP or Rule...">
+    </div>
+    <div class="card-body" style="max-height: 600px; overflow-y: auto;">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" id="logsTable" width="100%" cellspacing="0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Timestamp</th>
+                        <th>Source IP</th>
+                        <th>Username</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="logsTableBody">
+                    <tr><td colspan="5" class="text-center text-muted">Loading logs...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function loadLogs() {
+        fetch('/api/recent_logs')
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById('logsTableBody');
+                tbody.innerHTML = '';
+                if(data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No logs found. Please run analysis.</td></tr>';
+                    return;
+                }
+                data.forEach(log => {
+                    const statusBadge = log.status === 'failed' ? '<span class="badge bg-danger">Failed</span>' : '<span class="badge bg-success">Success</span>';
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${log.id}</td>
+                            <td>${log.timestamp}</td>
+                            <td><code>${log.source_ip}</code></td>
+                            <td>${log.username || '-'}</td>
+                            <td>${statusBadge}</td>
+                        </tr>
+                    `;
+                });
+            });
+    }
+
+    // Load logs on page load and periodically
+    document.addEventListener('DOMContentLoaded', () => {
+        loadLogs();
+        setInterval(loadLogs, 5000);
+        
+        // Setup Search
+        const searchInput = document.getElementById('logSearch');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                let text = this.value.toLowerCase();
+                document.querySelectorAll('#logsTableBody tr').forEach(row => {
+                    row.style.display = row.innerText.toLowerCase().includes(text) ? '' : 'none';
+                });
+            });
+        }
+    });
+    document.addEventListener('AnalysisComplete', loadLogs);
+</script>
+{% endblock %}

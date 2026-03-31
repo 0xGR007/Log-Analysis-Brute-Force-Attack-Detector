@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block header %}Security Alerts{% endblock %}
+
+{% block content %}
+<div class="card mb-4 border-left-warning">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-warning">Generated Threat Alerts</h6>
+        <input type="text" id="alertSearch" class="form-control form-control-sm w-25" placeholder="🔍 Search IP or Threat...">
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" id="alertsTable" width="100%" cellspacing="0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Timestamp</th>
+                        <th>Target IP</th>
+                        <th>Location</th>
+                        <th>Alert Type</th>
+                        <th>Severity</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="alertsTableBody">
+                    <tr><td colspan="6" class="text-center text-muted">Loading alerts...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function loadAlerts() {
+        fetch('/api/recent_alerts')
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById('alertsTableBody');
+                tbody.innerHTML = '';
+                if(data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No alerts found. System is clean.</td></tr>';
+                    return;
+                }
+                data.forEach(alert => {
+                    let badgeClass = 'bg-secondary';
+                    if (alert.severity === 'Critical') badgeClass = 'bg-danger';
+                    else if (alert.severity === 'High') badgeClass = 'bg-warning text-dark';
+                    else if (alert.severity === 'Medium') badgeClass = 'bg-primary';
+                    
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${alert.id}</td>
+                            <td>${alert.timestamp}</td>
+                            <td><code>${alert.source_ip}</code></td>
+                            <td class="small text-muted">${alert.geo_location || 'Unknown'}</td>
+                            <td><strong>${alert.alert_type}</strong></td>
+                            <td><span class="badge ${badgeClass}">${alert.severity}</span></td>
+                            <td>${alert.description}</td>
+                        </tr>
+                    `;
+                });
+            });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadAlerts();
+        setInterval(loadAlerts, 5000);
+        
+        const searchBox = document.getElementById('alertSearch');
+        if (searchBox) {
+            searchBox.addEventListener('keyup', function() {
+                let text = this.value.toLowerCase();
+                document.querySelectorAll('#alertsTableBody tr').forEach(row => {
+                    row.style.display = row.innerText.toLowerCase().includes(text) ? '' : 'none';
+                });
+            });
+        }
+    });
+    document.addEventListener('AnalysisComplete', loadAlerts);
+</script>
+{% endblock %}

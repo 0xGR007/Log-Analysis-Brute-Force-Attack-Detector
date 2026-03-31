@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block header %}
+<i class="fas fa-user-secret text-danger me-2"></i>Attacker Intelligence Profile
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm border-0 border-left-danger" style="border-left: 4px solid #e74a3b;">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                        <i class="fas fa-desktop fa-4x text-secondary"></i>
+                    </div>
+                    <div class="col-md-10">
+                        <h3 class="mb-1 text-danger fw-bold"><code>{{ ip }}</code></h3>
+                        <p class="text-muted mb-0"><i class="fas fa-globe-americas me-1"></i> {{ geo }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white py-3">
+                <h6 class="m-0 font-weight-bold opacity-75"><i class="fas fa-folder-open me-2"></i>Correlated Incidents</h6>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Incident ID</th>
+                                <th>Threat Vector</th>
+                                <th>Severity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for inc in incidents %}
+                            <tr>
+                                <td><strong>#INC-{{ inc.id }}</strong></td>
+                                <td>{{ inc.title }}</td>
+                                <td><span class="badge bg-danger">{{ inc.severity }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" class="text-center text-muted py-3">No escalated incidents tied to this IP.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white py-3">
+                <h6 class="m-0 font-weight-bold opacity-75"><i class="fas fa-exclamation-triangle me-2"></i>Recent Alerts Activity</h6>
+            </div>
+            <div class="card-body p-0" style="max-height: 300px; overflow-y: auto;">
+                <ul class="list-group list-group-flush">
+                    {% for alert in alerts %}
+                    <li class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">{{ alert.alert_type }}</h6>
+                            <small class="text-muted">{{ alert.timestamp }}</small>
+                        </div>
+                        <p class="mb-1 small text-danger">{{ alert.description }}</p>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item text-center text-muted py-3">No recent raw alerts matching criteria.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
